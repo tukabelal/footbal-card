@@ -19,7 +19,7 @@ export const players = [
     badge: asset("/pngwing.com.png"),
     number: "7",
     sport: "AMERICAN FOOTBALL",
-    tagline: "A high-scoring player who also creates chances for teammates.",
+    tagline: "Scorer and creator",
     stats: { matches: 200, goals: 150, assists: 210, passes: 245 },
     skills,
     theme: {
@@ -44,7 +44,7 @@ export const players = [
     badgeHeight: "75px",
     number: "13",
     sport: "HOCKEY",
-    tagline: "A hockey player with strong scoring and playmaking numbers.",
+    tagline: "Hockey playmaker",
     stats: { matches: 300, goals: 220, assists: 510, passes: 300 },
     skills,
     theme: {
