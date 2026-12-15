@@ -1,40 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Football Player Card
 
-## Getting Started
+A football player card built with Next.js. Every value on the card comes from props, so the same component renders a different player with a different theme.
 
-First, run the development server:
+## What is on the card
+
+- Player photo, name, country flag and club badge
+- Shirt number and sport label
+- Stats: matches, goals, assists, passes
+- Speed, strength and endurance bars
+- Theme props: seven background colors, border color, width, height and margins
+
+## How it works
+
+The card is one component that takes a single props object:
+
+| Prop | What it sets |
+| --- | --- |
+| `name`, `lastname` | Player name |
+| `image`, `flag`, `badge` | Images loaded from `public/` |
+| `country`, `sports`, `number` | Text on the card |
+| `matches`, `goals`, `assists`, `passes` | Stat values |
+| `backgroundColor` through `backgroundColor7` | The layered background |
+| `borderColor`, `width`, `height`, `marginLeft`, `marginLeft2` | Card shape and placement |
+
+The look of the card is driven by props rather than fixed CSS, so a new player or a new theme means passing different values, not writing new styles.
+
+## Built with
+
+- Next.js 15 (pages router)
+- React 19
+- CSS Modules
+
+## Run it locally
+
+Needs Node 18 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## What I would do next
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
-
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
-
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+- Move the card out of `pages/` and into `components/`, so it is a component rather than a route.
+- Describe the props with TypeScript or `propTypes`.
+- Keep players in one data array and map over it, instead of one hardcoded card.
