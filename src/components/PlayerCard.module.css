@@ -1,0 +1,219 @@
+/* Styles for one player card.
+
+   These rules used to live in styles/globals.css with plain class names and id
+   selectors, so every card on the page shared them and the ids repeated. As a
+   CSS Module they are scoped to this component, and the colours that used to
+   arrive as seventeen style props are custom properties set on the card root:
+   --card-bg, --card-panel, --number-bg, --skill-color, --card-border,
+   --name-border, --pill-border, and --fill on each skill bar. */
+
+.card {
+  /* the card is drawn at a fixed size, so it must not be squeezed by the
+     page's flex row; it stays this size and the page scrolls instead */
+  flex-shrink: 0;
+  width: 400px;
+  height: 520px;
+  border: 2px solid var(--card-border, #a764ee);
+  position: relative;
+  background: var(--card-bg, linear-gradient(to right, #5b1ca8, #e8e0f3));
+  border-radius: 20px;
+}
+.circle {
+  width: 200px;
+  height: 200px;
+  background-color: white;
+  border-radius: 150px;
+  position: absolute;
+  margin-top: 45px;
+  margin-left: 88px;
+}
+.image {
+  width: 300px;
+  height: 380px;
+  position: absolute;
+  margin-top: 40px;
+  margin-left: 40px;
+}
+
+.sport {
+  position: absolute;
+  background-color: var(--card-panel, #0c013b);
+  width: 152px;
+  height: 30px;
+  color: white;
+  padding-left: 7px;
+  padding-bottom: 20px;
+  text-align: center;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+  font-size: 15px;
+  border-top-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+.statistics {
+  background-color: var(--card-panel, #0c013b);
+  width: 310px;
+  height: 120px;
+  position: absolute;
+  margin-top: 400px;
+  border-bottom-left-radius: 20px;
+  border-top-right-radius: 18px;
+}
+.num {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--number-bg, #5b1ca8);
+  height: 120px;
+  width: 91px;
+  margin-top: 400px;
+  margin-left: 309px;
+  position: absolute;
+  border-bottom-right-radius: 18px;
+  border-top-left-radius: 18px;
+}
+.numValue {
+  position: absolute;
+  font-weight: 900;
+  font-size: 80px;
+  color: white;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+}
+.image2 {
+  position: absolute;
+  width: 100px;
+  margin-top: 385px;
+  margin-left: 12px;
+}
+.text {
+  padding-left: 12px;
+  position: absolute;
+  color: white;
+  font-weight: 400;
+  font-size: small;
+  margin-top: 433px;
+  width: 130px;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+}
+.name {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  width: 160px;
+  height: 30px;
+  background-color: white;
+  border-radius: 30px;
+  margin-top: 365px;
+  margin-left: 110px;
+  border: 3px solid var(--name-border, #652f9e);
+}
+.playerName {
+  font-weight: 500;
+  font-size: 20px;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+}
+.lastName {
+  font-weight: 900;
+}
+.flag {
+  position: absolute;
+  width: 70px;
+  height: 50px;
+  border-radius: 2px;
+  margin-left: 310px;
+  margin-top: 100px;
+}
+.country {
+  position: absolute;
+  color: white;
+  margin-left: 320px;
+  margin-top: 140px;
+  font-weight: 700;
+}
+.badge {
+  position: absolute;
+  width: 50px;
+  height: 70px;
+  margin-left: 315px;
+  margin-top: 29px;
+}
+
+.numb1 {
+  font-weight: 900;
+  color: white;
+  position: absolute;
+  margin-top: 80px;
+  font-size: 25px;
+}
+
+.pillLabel {
+  font-size: 12px;
+  font-weight: 900;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+}
+
+/* the three skill bars and their labels share one rule each; only the
+   margin-top that stacks them differs */
+.bar {
+  position: absolute;
+  width: 100px;
+  height: 12px;
+  border-radius: 20px;
+  background-image: linear-gradient(
+    to right,
+    var(--skill-color, #a764ee) 0%,
+    var(--skill-color, #a764ee) var(--fill),
+    white var(--fill),
+    white 100%
+  );
+  margin-left: 190px;
+}
+.span1 {
+  margin-top: 427px;
+}
+.span2 {
+  margin-top: 463px;
+}
+.span3 {
+  margin-top: 500px;
+}
+.txt {
+  position: absolute;
+  color: white;
+  margin-left: 192px;
+}
+.txt1 {
+  margin-top: 408px;
+}
+.txt2 {
+  margin-top: 444px;
+}
+.txt3 {
+  margin-top: 482px;
+}
+
+/* the four stat pills share one rule; only the margin-top differs */
+.pill {
+  width: 50px;
+  height: 21px;
+  border-radius: 20px;
+  background-color: white;
+  position: absolute;
+  margin-left: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--pill-border, #5b1ca8);
+}
+.matches {
+  margin-top: 100px;
+}
+.goals {
+  margin-top: 170px;
+}
+.assists {
+  margin-top: 239px;
+}
+.passes {
+  margin-top: 305px;
+}

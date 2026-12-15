@@ -1,0 +1,19 @@
+/* The page is a row of cards: side by side when there is room, stacked when
+   there is not. The cards used to be absolutely positioned with a fixed
+   margin-left each, which broke as soon as the window was narrower. */
+.page {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 48px;
+  min-height: 100vh;
+  padding: 48px 24px;
+}
+
+@media (max-width: 440px) {
+  .page {
+    padding: 24px 8px;
+    gap: 24px;
+  }
+}
