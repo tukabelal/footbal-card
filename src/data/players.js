@@ -1,8 +1,5 @@
 import { asset } from "@/lib/asset";
 
-const tagline =
-  "Lorem Ipsum is of simply dummy text the printing Lorem Ipsum has been the industry's standard";
-
 const skills = [
   { label: "Speed", value: 92 },
   { label: "Strength", value: 75 },
@@ -22,7 +19,7 @@ export const players = [
     badge: asset("/pngwing.com.png"),
     number: "7",
     sport: "AMERICAN FOOTBALL",
-    tagline,
+    tagline: "A high-scoring player who also creates chances for teammates.",
     stats: { matches: 200, goals: 150, assists: 210, passes: 245 },
     skills,
     theme: {
@@ -47,7 +44,7 @@ export const players = [
     badgeHeight: "75px",
     number: "13",
     sport: "HOCKEY",
-    tagline,
+    tagline: "A hockey player with strong scoring and playmaking numbers.",
     stats: { matches: 300, goals: 220, assists: 510, passes: 300 },
     skills,
     theme: {
